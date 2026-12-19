@@ -26,6 +26,10 @@ Install dependency
 ```bash
 npm install eu-vat-id-validator
 ```
+Import what you need (named imports only)
+```typescript
+import { validateVatNumber, checkViesServiceAvailable, VatValidationError } from 'eu-vat-id-validator'
+```
 Check if Member State information is available
 ```typescript
 (async () => {

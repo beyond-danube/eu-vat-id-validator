@@ -1,6 +1,6 @@
 {
     "name": "eu-vat-id-validator",
-    "version": "1.0.8",
+    "version": "2.0.0-0",
     "description": "TypeScript wrapper library for EU VAT ID validation using the VIES REST API",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
@@ -24,17 +24,17 @@
     ],
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/beyond-danube/eu-vat-id.git"
+        "url": "git+https://github.com/beyond-danube/eu-vat-id-validator.git"
     },
     "author": "",
     "license": "MIT",
     "bugs": {
-        "url": "https://github.com/beyond-danube/eu-vat-id/issues"
+        "url": "https://github.com/beyond-danube/eu-vat-id-validator/issues"
     },
-    "homepage": "https://github.com/beyond-danube/eu-vat-id#readme",
+    "homepage": "https://github.com/beyond-danube/eu-vat-id-validator#readme",
     "devDependencies": {
         "@types/node": "^24.5.2",
-        "typescript": "^5.0.0"
+        "typescript": "^7.1.2"
     },
     "engines": {
         "node": ">=18.0.0"

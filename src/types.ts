@@ -12,6 +12,21 @@ export interface VatValidationResponse {
     valid: boolean
     name?: string
     address?: string
+    /**
+     * Consultation number issued by VIES. Only present when a `requester` was sent.
+     * Keep it with the invoice as proof the VAT number was checked on `requestDate`.
+     */
+    requestIdentifier?: string
+}
+
+/**
+ * Your own VAT number, sent to VIES as the requester
+ */
+export interface Requester {
+    /** Two-letter country code of your VAT number, e.g. 'DE' */
+    countryCode: string
+    /** Your VAT number without the country prefix */
+    vatNumber: string
 }
 
 /**
@@ -37,6 +52,12 @@ export interface ValidationOptions {
      * @default true 
      */
     fullResponse?: boolean
+
+    /**
+     * Your own VAT number. When set, VIES returns a consultation number
+     * in `requestIdentifier` (only with full response)
+     */
+    requester?: Requester
 }
 
 export interface ViesError {

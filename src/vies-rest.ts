@@ -7,11 +7,11 @@ import {
     ViesError
 } from "./types"
 
-const DEFAULT_CONFIG: Required<ValidationOptions> = {
+const DEFAULT_CONFIG = {
     timeout: 2000,
     retryDelay: 100,
     fullResponse: true,
-}
+} satisfies ValidationOptions
 
 const BASE_URL = 'https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number'
 const BASE_URL_CHECK = 'https://ec.europa.eu/taxation_customs/vies/rest-api/check-status'
@@ -51,10 +51,18 @@ export async function validateVatNumber(
     const config = { ...DEFAULT_CONFIG, ...options }
     
     validateCountryInput(countryCode)
-    
+
+    if (config.requester) {
+        validateCountryInput(config.requester.countryCode)
+    }
+
     const request = {
         countryCode: countryCode,
-        vatNumber: vatNumber
+        vatNumber: vatNumber,
+        ...(config.requester && {
+            requesterMemberStateCode: config.requester.countryCode,
+            requesterNumber: config.requester.vatNumber
+        })
     }
 
     let lastErrorMessage = `Request timeout, waited for succsess: ${config.timeout} ms`
@@ -87,7 +95,8 @@ export async function validateVatNumber(
                     requestDate: apiResponse.requestDate,
                     valid: apiResponse.valid,
                     ...(apiResponse.name && { name: apiResponse.name }),
-                    ...(apiResponse.address && { address: apiResponse.address })
+                    ...(apiResponse.address && { address: apiResponse.address }),
+                    ...(apiResponse.requestIdentifier && { requestIdentifier: apiResponse.requestIdentifier })
                 }
                 return result
             }

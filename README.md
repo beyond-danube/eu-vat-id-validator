@@ -3,6 +3,24 @@ Lbrary for EU VAT number validation. Wrapper for [REST service provided by EU](h
 
 Zero dependency library, relies only on node fetch.
 
+## Use-cases
+VIES (VAT Information Exchange System) is a free tool, provided by European Commission.
+It natuarally serves needs of business sales and paperwork inside EU, for example:
+* Reverse charge, charge 0% VAT for intra-EU sale
+* Tax audits and proofs, if called with requester own Tax ID, response contains `requestIdentifier` which can be stored and audited
+* Chekin own status, to be sure other companies can validate number
+* Invoicing automation, ERP integrations and similar systems, allow to double-check it on flight
+
+## Why this library, not just call VIES itself?
+VIES is a cross-government system, which means it's not exacly well documented. Library encapsulates that, along with built-in retry strategy, for a case when service is down just at the moment of request.
+
+Since it's cross-state tool, national database for a member state can be down, resulting false-negative check, library has implicit check for that.
+
+## Other libraries and paid solutions
+There are plenty of libraries published in the past, that do utilize SOAP version of service, intoducing dependency. Since REST version was released there is no need in dependecies anymore.
+
+Paid solutions on the other hand all seem to be just a wrapper around VIES, as it's only authoritive way to obtain such information. Some of them might provide caching for cases of outage, which can be done cheaper with this librarty and your own light-weight database.
+
 ## Getting Started
 Install dependency
 ```bash
@@ -75,7 +93,5 @@ In case VIES provided details, they will be accecible in `error.errorDetails`
 })()
 ```
 
-## Use-case
-The most direct use case if covered, which is actually validate EU VAT ID.  
-
+## Issues
 In case of more exact use-cases or issue discovered, feel free to [report an issue](https://github.com/beyond-danube/eu-vat-id-validator/issues)

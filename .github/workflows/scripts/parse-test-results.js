@@ -19,7 +19,8 @@ try {
 }
 
 // Parse the test summary from the output
-const summaryRegex = /# tests (\d+)\n# suites (\d+)\n# pass (\d+)\n# fail (\d+)\n# cancelled (\d+)\n# skipped (\d+)\n# todo (\d+)\n# duration_ms ([\d.]+)/;
+// Node < 23 prints TAP summary lines ("# tests 7"), newer Node prints spec reporter lines ("ℹ tests 7")
+const summaryRegex = /[#ℹ] tests (\d+)\n[#ℹ] suites (\d+)\n[#ℹ] pass (\d+)\n[#ℹ] fail (\d+)\n[#ℹ] cancelled (\d+)\n[#ℹ] skipped (\d+)\n[#ℹ] todo (\d+)\n[#ℹ] duration_ms ([\d.]+)/;
 const match = testOutput.match(summaryRegex);
 
 if (!match) {
